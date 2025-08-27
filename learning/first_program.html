@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>我的第一个程序</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            min-height: 50px;
+        }
+        .lesson {
+            background-color: #e8f4f8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <h1>🖥️ 计算机编程入门</h1>
+    
+    <div class="lesson">
+        <h3>📚 今天的概念：程序 = 指令 + 数据</h3>
+        <p>程序就是告诉计算机做什么的指令集合。点击下面的按钮，看看计算机如何执行不同的指令：</p>
+    </div>
+
+    <h2>第一个互动程序</h2>
+    
+    <button onclick="sayHello()">1. 打招呼</button>
+    <button onclick="calculate()">2. 做计算</button>
+    <button onclick="showTime()">3. 显示时间</button>
+    <button onclick="changeColor()">4. 改变颜色</button>
+    <button onclick="countUp()">5. 计数</button>
+    
+    <div id="output">点击上面的按钮看看会发生什么！</div>
+
+    <script>
+        // 这是JavaScript代码 - 告诉计算机要做什么
+        
+        // 变量：存储数据的容器
+        let counter = 0;
+        
+        // 函数：一组可以重复使用的指令
+        function sayHello() {
+            // 这行代码改变页面上的文字
+            document.getElementById('output').innerHTML = 
+                '👋 你好！我是计算机。<br>' +
+                '💡 <strong>概念</strong>：这个函数执行了"输出文字"的指令。';
+        }
+        
+        function calculate() {
+            // 计算机可以做数学运算
+            let a = 10;
+            let b = 20;
+            let result = a + b;
+            
+            document.getElementById('output').innerHTML = 
+                '🔢 计算：10 + 20 = ' + result + '<br>' +
+                '💡 <strong>概念</strong>：变量存储数据，CPU执行运算。';
+        }
+        
+        function showTime() {
+            // 获取当前时间
+            let now = new Date();
+            let timeString = now.toLocaleTimeString('zh-CN');
+            
+            document.getElementById('output').innerHTML = 
+                '⏰ 现在时间：' + timeString + '<br>' +
+                '💡 <strong>概念</strong>：程序可以获取系统信息。';
+        }
+        
+        function changeColor() {
+            // 生成随机颜色
+            let colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7'];
+            let randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.getElementById('output').style.backgroundColor = randomColor;
+            document.getElementById('output').innerHTML = 
+                '🎨 背景颜色已改变！<br>' +
+                '💡 <strong>概念</strong>：程序可以修改界面元素。';
+        }
+        
+        function countUp() {
+            // 增加计数器
+            counter = counter + 1;
+            
+            document.getElementById('output').innerHTML = 
+                '🔄 计数器：' + counter + '<br>' +
+                '点击多次试试！<br>' +
+                '💡 <strong>概念</strong>：变量可以记住和更新数据。';
+        }
+    </script>
+
+    <div class="lesson">
+        <h3>🤔 思考一下</h3>
+        <p>在这个简单的程序中，我们学到了：</p>
+        <ul>
+            <li><strong>HTML</strong>：定义页面结构（按钮、文字）</li>
+            <li><strong>CSS</strong>：控制页面样式（颜色、布局）</li>
+            <li><strong>JavaScript</strong>：添加交互功能（响应点击）</li>
+            <li><strong>变量</strong>：存储数据（counter）</li>
+            <li><strong>函数</strong>：组织代码（sayHello、calculate等）</li>
+        </ul>
+    </div>
+</body>
+</html>
